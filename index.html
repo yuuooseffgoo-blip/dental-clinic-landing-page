@@ -3,95 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عيادة الابتسامة لطب الأسنان</title>
+    <title>عيادة الابتسامة لطب الأسنان | نظام حجز متكامل</title>
     <style>
-        /* تنسيقات الصفحة الأساسية */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-        }
-        /* الشريط العلوي */
-        header {
-            background-color: #0077b6;
-            color: white;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        header h1 { margin: 0; font-size: 22px; }
-        .btn-top {
-            background-color: #00b4d8;
-            color: white;
-            padding: 8px 18px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-        /* القسم الرئيسي (Hero Section) */
-        .hero {
-            background: linear-gradient(135deg, #0077b6, #023e8a);
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .hero h2 { font-size: 32px; margin-bottom: 10px; }
-        .hero p { font-size: 18px; max-width: 600px; margin: 0 auto 25px; }
-        .btn-main {
-            background-color: #ff9f1c;
-            color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 18px;
-            font-weight: bold;
-            display: inline-block;
-        }
-        /* قسم الخدمات */
-        .services {
-            padding: 40px 5%;
-            text-align: center;
-        }
-        .cards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 25px;
-        }
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            width: 260px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
+        body { font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        header { background-color: #0077b6; color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 20px; }
+        .nav-btns { display: flex; gap: 10px; }
+        .btn-top { background-color: #00b4d8; color: white; padding: 8px 14px; text-decoration: none; border-radius: 5px; font-weight: bold; border: none; cursor: pointer; font-size: 14px; }
+        .btn-admin { background-color: #023e8a; }
+        .hero { background: linear-gradient(135deg, #0077b6, #023e8a); color: white; text-align: center; padding: 50px 20px; }
+        .hero h2 { font-size: 28px; margin-bottom: 10px; }
+        .services { padding: 30px 5%; text-align: center; }
+        .cards { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; width: 250px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
         .card h3 { color: #0077b6; margin-top: 0; }
-        /* التذييل */
-        footer {
-            background-color: #023e8a;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 40px;
-        }
+        .booking-section { padding: 40px 5%; background: #e0f2fe; text-align: center; }
+        form { max-width: 400px; margin: auto; display: flex; flex-direction: column; gap: 12px; }
+        input, select { padding: 12px; border-radius: 5px; border: 1px solid #ccc; font-size: 15px; }
+        .btn-submit { padding: 12px; background: #0077b6; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-submit:hover { background: #023e8a; }
+        
+        /* تنسيق لوحة تحكم الدكتور (النظام الخلفي) */
+        #adminPanel { display: none; padding: 30px 5%; background: #fff; border-top: 4px solid #023e8a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: right; font-size: 14px; }
+        th { background-color: #0077b6; color: white; }
+        .btn-del { background: #e63946; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        
+        footer { background-color: #023e8a; color: white; text-align: center; padding: 15px; margin-top: 30px; }
     </style>
 </head>
 <body>
 
     <header>
         <h1>🦷 عيادة الابتسامة</h1>
-        <a href="#book" class="btn-top">احجز الآن</a>
+        <div class="nav-btns">
+            <a href="#book" class="btn-top">احجز الآن</a>
+            <button onclick="toggleAdmin()" class="btn-top btn-admin">🔐 لوحة الدكتور</button>
+        </div>
     </header>
 
+    <!-- النظام الخلفي: لوحة تحكم الدكتور -->
+    <section id="adminPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="color: #023e8a; margin: 0;">📋 لوحة تحكم الدكتور - الحجوزات المسجلة (<span id="count">0</span>)</h2>
+            <button onclick="closeAdmin()" class="btn-del">إغلاق اللوحة ✖</button>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم المريض</th>
+                        <th>رقم الواتساب</th>
+                        <th>الخدمة</th>
+                        <th>الميعاد</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- النظام الأمامي: واجهة الموقع -->
     <section class="hero">
         <h2>ابتسامتك المشرقة تبدأ من هنا</h2>
         <p>أحدث تقنيات تجميل وزراعة الأسنان بدون ألم مع نخبة من أمهر الأطباء.</p>
-        <a href="https://wa.me" class="btn-main">تواصل عبر واتساب</a>
     </section>
 
     <section class="services">
@@ -99,22 +76,110 @@
         <div class="cards">
             <div class="card">
                 <h3>تبييض الأسنان</h3>
-                <p>جلسات تبييض بالليزر آمنة وسريعة لنتائج فورية من أول زيارة.</p>
+                <p>جلسات تبييض بالليزر آمنة وسريعة لنتائج فورية.</p>
             </div>
             <div class="card">
                 <h3>تقويم الأسنان</h3>
-                <p>تقويم شفاف ومعدني بأحدث الأساليب لتنسيق مثالي للأسنان.</p>
+                <p>تقويم شفاف ومعدني بأحدث الأساليب لتنسيق الأسنان.</p>
             </div>
             <div class="card">
                 <h3>زراعة الأسنان</h3>
-                <p>زراعة فورية بأعلى الخامات الألمانية والسويسرية بضمان مدى الحياة.</p>
+                <p>زراعة فورية بأعلى الخامات بضمان مدى الحياة.</p>
             </div>
         </div>
+    </section>
+
+    <section id="book" class="booking-section">
+        <h2 style="color: #023e8a;">احجز موعدك الآن</h2>
+        <form id="bookingForm">
+            <input type="text" id="patientName" placeholder="الاسم بالكامل" required>
+            <input type="tel" id="phone" placeholder="رقم الواتساب" required>
+            <select id="service">
+                <option value="تبييض الأسنان">تبييض الأسنان</option>
+                <option value="تقويم الأسنان">تقويم الأسنان</option>
+                <option value="زراعة الأسنان">زراعة الأسنان</option>
+            </select>
+            <input type="date" id="date" required>
+            <button type="submit" class="btn-submit">تأكيد الحجز</button>
+        </form>
+        <p id="msg" style="color: green; font-weight: bold; margin-top: 15px;"></p>
     </section>
 
     <footer>
         <p>جميع الحقوق محفوظة © 2026 - عيادة الابتسامة لطب الأسنان</p>
     </footer>
+
+    <!-- كود الجافاسكريبت لإدارة النظام الخلفي -->
+    <script>
+        const form = document.getElementById('bookingForm');
+        const msg = document.getElementById('msg');
+
+        // حفظ الحجز عند الضغط على الزرار
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const booking = {
+                id: Date.now(),
+                name: document.getElementById('patientName').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value
+            };
+
+            let bookings = JSON.parse(localStorage.getItem('clinicBookings')) || [];
+            bookings.push(booking);
+            localStorage.setItem('clinicBookings', JSON.stringify(bookings));
+
+            msg.innerText = "✅ تم تسجيل حجزك بنجاح يا " + booking.name + "!";
+            form.reset();
+            renderTable();
+        });
+
+        // فتح لوحة تحكم الدكتور بكلمة سر
+        function toggleAdmin() {
+            const pass = prompt("أدخل كلمة مرور الدكتور (1234):");
+            if (pass === "1234") {
+                document.getElementById('adminPanel').style.display = 'block';
+                renderTable();
+            } else if (pass !== null) {
+                alert("❌ كلمة المرور غير صحيحة!");
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // عرض الحجوزات في الجدول
+        function renderTable() {
+            let bookings = JSON.parse(localStorage.getItem('clinicBookings')) || [];
+            document.getElementById('count').innerText = bookings.length;
+            const tbody = document.getElementById('bookingsTable');
+            
+            if (bookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد حجوزات حتى الآن</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = bookings.map(b => `
+                <tr>
+                    <td>${b.name}</td>
+                    <td>${b.phone}</td>
+                    <td>${b.service}</td>
+                    <td>${b.date}</td>
+                    <td><button class="btn-del" onclick="deleteBooking(${b.id})">حذف</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // حذف حجز
+        function deleteBooking(id) {
+            let bookings = JSON.parse(localStorage.getItem('clinicBookings')) || [];
+            bookings = bookings.filter(b => b.id !== id);
+            localStorage.setItem('clinicBookings', JSON.stringify(bookings));
+            renderTable();
+        }
+    </script>
 
 </body>
 </html>
